@@ -1,0 +1,142 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@theme {
+  --font-poppins: "Poppins", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+body {
+  font-family: var(--font-poppins);
+}
+
+.container {
+  @apply mx-auto;
+  padding: 0 1rem;
+}
+li .active {
+  color: #5c5cff;
+  font-weight: 500;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.home-fade-up {
+  animation: fadeUp 500ms ease-out both;
+}
+
+.home-slide-in {
+  animation: slideIn 700ms ease-out 100ms both;
+}
+
+.home-swiper-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 200ms ease;
+}
+
+.home-swiper-arrow:hover {
+  color: rgba(0, 0, 0, 1);
+}
+
+/* Ensure Swiper fills its container height correctly */
+.swiper,
+.swiper-wrapper,
+.swiper-slide {
+  height: 100% !important;
+}
+
+.swiper-pagination-bullet {
+  width: 10px !important;
+  height: 10px !important;
+  background: rgba(0, 0, 0, 0.25) !important;
+  opacity: 1 !important;
+}
+
+.swiper-pagination-bullet-active {
+  width: 22px !important;
+  border-radius: 9999px !important;
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Common style for both buttons */
+.next-btn,
+.prev-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  color: #333;
+}
+
+/* Left button */
+.prev-btn {
+  left: 15px;
+}
+
+/* Right button */
+.next-btn {
+  right: 15px;
+}
+
+/* Hover effect */
+.next-btn:hover,
+.prev-btn:hover {
+  background: #82ba2c;
+  color: #fff;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Click effect */
+.next-btn:active,
+.prev-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Optional: hide on mobile */
+@media (max-width: 768px) {
+  .next-btn,
+  .prev-btn {
+    display: none;
+  }
+}
